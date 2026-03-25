@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vyshnavi | AI Developer Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">Vyshnavi's Portfolio</h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#ai">AI Playground</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Lepakshi Vyshnavi</h1>
+    <p>Building intelligent real-world applications with AI, Java & Machine Learning</p>
+    <button onclick="location.href='#projects'">View My Work</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+        I am a Computer Science student at VIT-AP University who loves building intelligent
+        systems that solve real-world problems. My core interest lies in combining full-stack
+        development with Artificial Intelligence to create applications that are not only functional,
+        but also smart and user-centric.
+    </p>
+    <p>
+        From predicting solar power generation using machine learning to building complete
+        management systems with Spring Boot and MySQL, my projects focus on automation,
+        decision-making, and efficiency.
+    </p>
+    <p>
+        With icuu, I explored how Google Gemini can transform a traditional portfolio into an
+        interactive experience — where AI communicates my skills, projects, and vision.
+    </p>
+</section>
+
+<!-- WHY ICUU -->
+<section class="section dark">
+    <h2>Why icuu? 🤖</h2>
+    <p>
+        icuu is my personal AI portfolio assistant built using Google Gemini.
+        She presents my journey, skills, and projects in a conversational way.
+    </p>
+    <p>
+        Instead of reading a static resume, visitors can interact with icuu —
+        ask about my projects, explore my strengths, or get a recruiter-style summary.
+    </p>
+    <p>
+        This showcases how I build intelligent, human-centered AI solutions.
+    </p>
+</section>
+
+<!-- PROJECTS -->
+<!-- PROJECTS -->
+<section id="projects" class="section about-like">
+    <h2>Projects</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌞 Solar Power Generation Prediction</h3>
+            <p>
+                Machine learning system that predicts solar energy output
+                using weather and environmental data to support energy planning.
+            </p>
+            <span>Python | XGBoost | Random Forest</span>
+        </div>
+
+        <div class="card">
+            <h3>🏨 Hotel Management System</h3>
+            <p>
+                Full-stack web application to manage hotel rooms, bookings,
+                and customer data with automated workflows.
+            </p>
+            <span>Java | Spring Boot | MySQL</span>
+        </div>
+
+        <div class="card">
+            <h3>📚 Event Management System</h3>
+            <p>
+                Single-page application for handling event registrations,
+                customer details, and backend data management.
+            </p>
+            <span>Java | Spring Boot | MySQL</span>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- AI PLAYGROUND -->
+<section id="ai" class="section dark">
+    <h2>AI Playground 🤖</h2>
+    <p style="max-width:700px;margin:auto;">
+        Meet <b>icuu</b>, my personal AI assistant powered by Google Gemini.
+        She can explain my projects, summarize my resume, explore my skills,
+        and simulate interview conversations.
+    </p>
+
+    <div class="ai-box">
+        <h3 style="color:#38bdf8;margin-top:20px;">✨ What can icuu do?</h3>
+        <p>• Explain my projects interactively</p>
+        <p>• Answer questions about my skills</p>
+        <p>• Generate recruiter-style summaries</p>
+        <p>• Act as an interview assistant</p>
+
+        <br>
+        <a href="/ai.html" class="ai-btn">🚀 Enter AI Playground</a>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section about-like">
+    <h2>Contact</h2>
+    <p>Email: lepakshivyshnavi@gmail.com</p>
+    <p>GitHub: github.com/your-username</p>
+</section>
+
+<footer>
+    <p>© 2026 Lepakshi Vyshnavi | Built with Google AI</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function openProject(button, id) {
+    const card = button.closest(".card");
+    const details = document.getElementById(id);
+
+    card.classList.add("active");
+    details.classList.remove("hidden");
+}
+</script>
+
+
+
+</body>
+</html>

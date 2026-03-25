@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meet icuu – My AI Assistant</title>
+  <link rel="stylesheet" href="/ai.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="ai-container">
+
+  <h1 class="title">Meet icuu – My AI Assistant 🤖</h1>
+  <p class="subtitle">Powered by Google Gemini</p>
+
+  <!-- Preset buttons -->
+  <div class="preset-box">
+    <h3>✨ Let icuu explain my projects</h3>
+
+    <h3>✨ Explore my profile with icuu</h3>
+
+<div class="preset-buttons">
+  <button onclick="askPreset('What are Lepakshi Vyshnavi’s strongest technical skills?')">
+    🚀 My Skills
+  </button>
+
+  <button onclick="askPreset('Summarizing Lepakshi Vyshnavi’s resume')">
+    📄 Resume Summary
+  </button>
+
+  <button onclick="askPreset('Describe Lepakshi Vyshnavi’s journey as a developer')">
+    🌱 My Journey
+  </button>
+
+  <button onclick="askPreset('Why should a company hire Lepakshi Vyshnavi as a developer?')">
+    💡 Why hire me?
+  </button>
+
+  <button onclick="askPreset('Explain Lepakshi Vyshnavi’s projects in a short and impressive way')">
+    🧩 My Projects
+  </button>
+</div>
+
+  </div>
+
+  <!-- Chat -->
+  <div id="chatBox" class="chat-box"></div>
+
+  <!-- Input -->
+  <div class="input-area">
+    <input id="userInput" placeholder="Ask about my projects, skills, journey...">
+    <button onclick="sendMessage()">Ask icuu</button>
+  </div>
+
+  <!-- Clear chat -->
+  <div style="margin-top:10px;text-align:center;">
+    <button onclick="clearChat()" style="
+      background:#020617;
+      border:1px solid #38bdf8;
+      color:#38bdf8;
+      padding:6px 16px;
+      border-radius:15px;
+      cursor:pointer;">
+      Clear Chat
+    </button>
+  </div>
+
+</div>
+
+<script>
+/* 🌟 Welcome message */
+window.onload = () => {
+  const chat = document.getElementById("chatBox");
+  chat.innerHTML += `
+    <div class="msg ai-msg">
+      👋 Hi, I’m <b>icuu</b> — Lepakshi Vyshnavi’s personal AI assistant.<br>
+      You can ask me about her projects, skills, or journey.
+    </div>
+  `;
+};
+
+/* 🌟 Send message with typing effect */
+async function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chatBox");
+
+  if (input.value.trim() === "") return;
+
+  chat.innerHTML += `<div class="msg user-msg"><b>You:</b> ${input.value}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+
+  // typing indicator
+  const typingDiv = document.createElement("div");
+  typingDiv.className = "msg ai-msg";
+  typingDiv.id = "typing";
+  typingDiv.innerText = "icuu is typing...";
+  chat.appendChild(typingDiv);
+  chat.scrollTop = chat.scrollHeight;
+
+  try {
+    const response = await fetch("/ask-ai", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ message: input.value })
+    });
+
+    const data = await response.json();
+    document.getElementById("typing").remove();
+
+    chat.innerHTML += `<div class="msg ai-msg"><b>icuu:</b> ${data.reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+
+  } catch (e) {
+    document.getElementById("typing").remove();
+    chat.innerHTML += `<div class="msg ai-msg">⚠️ icuu is having trouble. Please try again.</div>`;
+  }
+
+  input.value = "";
+}
+
+/* 🌟 Preset buttons */
+function askPreset(text) {
+  document.getElementById("userInput").value = text;
+  sendMessage();
+}
+
+/* 🌟 Clear chat */
+function clearChat() {
+  document.getElementById("chatBox").innerHTML = `
+    <div class="msg ai-msg">
+      🧹 Chat cleared.<br>Hi, I’m <b>icuu</b>. How can I help you now?
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
